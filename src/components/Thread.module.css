@@ -1,0 +1,46 @@
+.thread {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: calc(1800 * var(--thread-u, var(--u)));
+  max-width: none;
+  overflow: visible;
+  stroke-width: 3.2;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .thread {
+    stroke-width: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .load ellipse,
+  .view ellipse {
+    stroke-dasharray: 1 1;
+  }
+
+  .view:not([data-seen]) ellipse {
+    stroke-dashoffset: 1;
+  }
+
+  .load ellipse,
+  .view[data-seen] ellipse {
+    animation: draw 1.3s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+  }
+
+  .view[data-seen] ellipse {
+    animation-duration: 2.2s;
+  }
+
+  .load g + g ellipse,
+  .view[data-seen] g + g ellipse {
+    animation-delay: 0.15s;
+  }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+}

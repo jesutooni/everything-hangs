@@ -1,0 +1,128 @@
+.look {
+  display: grid;
+  gap: calc(36 * var(--u));
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: var(--ratio);
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  padding-inline: var(--gutter);
+  font-weight: 500;
+}
+
+.name {
+  margin-left: -0.03em;
+  font-size: calc(62 * var(--u));
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* Receives focus after navigation, for screen readers. It is not a control, so it shows no ring. */
+.name:focus {
+  outline: none;
+}
+
+.line {
+  margin-top: 1.6em;
+  font-size: var(--small);
+}
+
+.designer {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.sentence {
+  max-width: 26em;
+  margin-block: 1.6em 2.2em;
+}
+
+.next {
+  display: grid;
+  gap: calc(24 * var(--u));
+  margin-top: calc(90 * var(--u));
+  padding: calc(28 * var(--u)) var(--gutter) 0;
+  border-top: 1px solid var(--ink);
+}
+
+.nextLabel {
+  display: block;
+  font-size: var(--label);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.nextName {
+  display: block;
+  font-family: var(--serif);
+  font-size: calc(52 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.nextPhoto {
+  display: block;
+  justify-self: end;
+  width: calc(230 * var(--u));
+}
+
+.next {
+  height: calc(330 * var(--u));
+  align-content: start;
+  overflow: clip;
+  outline-offset: -6px;
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .look {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: calc(110 * var(--u));
+    min-height: 100svh;
+    padding: 48px var(--gutter);
+  }
+
+  .photo {
+    align-self: center;
+    width: min(54vw, (100svh - 96px) * var(--ratio));
+  }
+
+  .text {
+    container-type: inline-size;
+    padding: 0 0 calc(24 * var(--u));
+  }
+
+  .name {
+    font-size: min(calc(150 * var(--u)), 17.5cqw);
+    line-height: 0.86;
+  }
+
+  .designer {
+    font-size: max(18px, calc(24.5 * var(--u)));
+  }
+
+  .next {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    height: calc(400 * var(--u));
+    margin: calc(60 * var(--u)) var(--gutter) 0;
+    padding: calc(40 * var(--u)) 0 0;
+  }
+
+  .nextName {
+    font-size: calc(131 * var(--u));
+  }
+
+  .nextPhoto {
+    width: calc(520 * var(--u));
+  }
+}

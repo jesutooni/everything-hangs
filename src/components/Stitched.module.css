@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* The gap is longer than the line, so that no round cap shows before its turn. */
+  .drawing > * {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 1.05;
+  }
+
+  .drawing[data-seen] > * {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s steps(22);
+  }
+
+  .drawing[data-seen] > :nth-child(2) { transition-delay: 0.08s; }
+  .drawing[data-seen] > :nth-child(3) { transition-delay: 0.16s; }
+  .drawing[data-seen] > :nth-child(4) { transition-delay: 0.24s; }
+  .drawing[data-seen] > :nth-child(5) { transition-delay: 0.32s; }
+  .drawing[data-seen] > :nth-child(6) { transition-delay: 0.4s; }
+  .drawing[data-seen] > :nth-child(7) { transition-delay: 0.48s; }
+  .drawing[data-seen] > :nth-child(8) { transition-delay: 0.56s; }
+  .drawing[data-seen] > :nth-child(9) { transition-delay: 0.64s; }
+  .drawing[data-seen] > :nth-child(10) { transition-delay: 0.72s; }
+  .drawing[data-seen] > :nth-child(n + 11) { transition-delay: 0.8s; }
+}

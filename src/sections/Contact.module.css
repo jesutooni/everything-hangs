@@ -1,0 +1,91 @@
+.contact {
+  margin: calc(72 * var(--u)) var(--gutter) 0;
+  border-block: 1px solid var(--ink);
+}
+
+.link {
+  display: grid;
+  gap: calc(28 * var(--u));
+  padding-block: calc(52 * var(--u)) calc(48 * var(--u));
+}
+
+.contact h2 {
+  justify-self: center;
+  max-width: 5em;
+  font-size: calc(59 * var(--u));
+  line-height: calc(62 * var(--u));
+  text-align: center;
+}
+
+.track {
+  --length: calc(97 * var(--u));
+  display: block;
+  margin: 0 calc(-1 * var(--gutter)) 0 calc(50% - var(--length) / 2);
+}
+
+.arrow {
+  position: relative;
+  display: block;
+  width: var(--length);
+  color: var(--ink);
+}
+
+.arrow svg {
+  width: calc(var(--length) * 15 / 52);
+  margin-left: auto;
+}
+
+.arrow::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: calc(var(--length) * 14 / 52);
+  height: calc(var(--length) * 1.4 / 52);
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+@media (hover: hover) {
+  .link:hover .arrow {
+    width: 100%;
+  }
+}
+
+.link:focus-visible .arrow {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrow {
+    transition: width 0.7s cubic-bezier(0.3, 0, 0.1, 1);
+  }
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .contact {
+    margin-top: calc(123 * var(--u));
+  }
+
+  .link {
+    grid-template-columns: 1fr auto calc(150 * var(--u)) 1fr;
+    align-items: center;
+    gap: 0;
+    height: calc(390 * var(--u));
+    padding: 0;
+  }
+
+  .contact h2 {
+    grid-column: 2;
+    margin-right: calc(92 * var(--u));
+    max-width: none;
+    font-size: calc(131 * var(--u));
+    line-height: 1;
+  }
+
+  .track {
+    --length: calc(150 * var(--u));
+    grid-column: 3 / 5;
+    margin-left: 0;
+  }
+}

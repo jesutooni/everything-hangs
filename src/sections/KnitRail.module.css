@@ -1,0 +1,18 @@
+.knits {
+  height: calc(320 * var(--u));
+  overflow: clip;
+}
+
+.knits img {
+  object-position: 42% 0;
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .knits {
+    height: calc(676 * var(--u));
+  }
+
+  .knits img {
+    object-position: 50% 0;
+  }
+}

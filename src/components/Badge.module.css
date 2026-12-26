@@ -1,0 +1,29 @@
+.badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--badge);
+  height: var(--badge);
+  border-radius: 50%;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.ring text {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 18px;
+  text-transform: uppercase;
+  fill: currentColor;
+}
+
+.arrow {
+  width: 24%;
+  rotate: 90deg;
+}

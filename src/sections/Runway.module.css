@@ -1,0 +1,275 @@
+.collection {
+  position: relative;
+}
+
+.intro {
+  position: relative;
+  height: calc(640 * var(--u));
+  font-size: var(--label);
+  font-weight: 500;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.thread {
+  --thread-u: calc(0.34 * var(--u));
+}
+
+.part,
+.name {
+  position: absolute;
+  top: calc(42 * var(--u));
+}
+
+.part { left: var(--gutter); }
+.name { right: var(--gutter); }
+
+.lead {
+  position: absolute;
+  top: calc(90 * var(--u));
+  right: var(--gutter);
+  width: calc(270 * var(--u));
+  text-align: right;
+}
+
+.line {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc((var(--y) - var(--base, var(--serif-base)) * var(--size)) * var(--u));
+  font-size: calc(var(--size) * var(--u));
+  letter-spacing: calc(var(--track) * 1em);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.casual { --x: 50.1; --y: 314; --size: 59.2; --track: -0.0806; }
+.haute { --x: 205; --y: 354; --size: 59.2; --track: -0.0766; }
+.couture { --x: 14.1; --y: 394; --size: 59.2; --track: -0.0842; }
+
+.and {
+  --x: 184; --y: 354; --size: 31; --track: 0;
+  font-family: var(--serif-italic);
+  font-style: italic;
+}
+
+.fashion {
+  --x: 118.5; --y: 438; --size: 58.6; --track: -0.0068; --base: var(--sans-base);
+  font-family: var(--sans);
+  font-weight: 900;
+}
+
+.text {
+  position: absolute;
+  top: calc(476 * var(--u));
+  inset-inline: var(--gutter);
+  text-align: center;
+}
+
+.looks {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, calc(173 * var(--u)));
+  justify-content: space-between;
+  row-gap: calc(28 * var(--u));
+  padding: 0 var(--gutter) calc(80 * var(--u));
+}
+
+.look { --ratio: 173 / 234; }
+.look:nth-child(1) { grid-column: 1 / -1; --ratio: 864 / 582; }
+.look:nth-child(2) { grid-area: 2 / 1; }
+.look:nth-child(3) { grid-area: 2 / 2; margin-top: calc(178 * var(--u)); --ratio: 173 / 268; }
+.look:nth-child(4) { grid-area: 3 / 1; margin-top: calc(-130 * var(--u)); --ratio: 173 / 246; }
+.look:nth-child(5) { grid-area: 3 / 2; margin-top: calc(48 * var(--u)); }
+.look:nth-child(6) { grid-column: 1 / -1; --ratio: 1726 / 820; }
+
+.look > a {
+  display: block;
+}
+
+.photo {
+  display: block;
+  aspect-ratio: var(--ratio);
+  overflow: clip;
+}
+
+.number,
+.meta {
+  display: block;
+  font-size: var(--small);
+  line-height: 1.3;
+}
+
+.number { margin-bottom: 0.35em; }
+.caption { display: block; }
+.meta { margin-top: 0.5em; }
+
+.designer {
+  display: block;
+  font-family: var(--serif);
+  font-size: calc(14.4 * var(--u));
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .intro {
+    height: calc(1095 * var(--u));
+    line-height: calc(25.1 / 20);
+  }
+
+  .thread { --thread-u: var(--u); }
+
+  .part,
+  .name,
+  .lead { top: calc(53 * var(--u)); }
+
+  .name {
+    right: auto;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .lead { width: max(300px, calc(462 * var(--u))); }
+
+  .casual { --x: 259; --y: 393; --size: 204.8; --track: -0.0514; }
+  .and { --x: 993; --y: 393; --size: 128; }
+  .haute { --x: 1087.2; --y: 393; --size: 204.8; --track: -0.0669; }
+  .couture { --x: 94; --y: 533; --size: 204.8; --track: -0.0551; }
+  .fashion { --x: 886.2; --y: 665; --size: 180; --track: 0.0079; }
+
+  .text {
+    top: calc(817 * var(--u));
+    left: 50%;
+    right: auto;
+    width: max(355px, calc(492 * var(--u)));
+    translate: -50% 0;
+  }
+
+  .looks {
+    display: block;
+    height: calc(4400 * var(--u));
+    padding: 0;
+  }
+
+  .look,
+  .look:nth-child(n) {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+    margin: 0;
+  }
+
+  .look:nth-child(1) { --x: 900; --y: 0; --w: 864; }
+  .look:nth-child(2) { --x: 38; --y: 341; --w: 526; --ratio: 526 / 712; }
+  .look:nth-child(3) { --x: 900; --y: 914; --w: 526; --ratio: 526 / 806; }
+  .look:nth-child(4) { --x: 38; --y: 1403; --w: 836; --ratio: 836 / 1190; }
+  .look:nth-child(5) { --x: 1238; --y: 2372; --w: 526; --ratio: 526 / 710; }
+  .look:nth-child(6) { --x: 38; --y: 3324; --w: 1726; }
+
+  .number {
+    position: absolute;
+    bottom: 100%;
+  }
+
+  .designer { font-size: max(16px, calc(24.5 * var(--u))); }
+}
+
+/*
+ * With motion, the same content becomes a runway: a pinned stage that Runway.tsx moves things through.
+ * Keep this query the same as the one there. Without it, the staggered page above is what shows.
+ */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .collection {
+    height: 450svh;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    perspective: 1000px;
+  }
+
+  .intro,
+  .loops {
+    --u: min(100vw / 393, 100svh / 610);
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    left: calc(50% - 196.5 * var(--u));
+    width: calc(393 * var(--u));
+    height: 100svh;
+    pointer-events: none;
+  }
+
+  .loops {
+    z-index: 0;
+  }
+
+  .stage .name { right: calc(72 * var(--u)); }
+
+  /* Perspective reaches only direct children, so the list needs its own. */
+  .stage .looks {
+    position: absolute;
+    inset: 0;
+    display: block;
+    height: auto;
+    padding: 0;
+    perspective: 1000px;
+  }
+
+  .stage .look:nth-child(n) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(74vw, 62svh * var(--ratio));
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .stage .look:nth-child(1) { z-index: 6; width: 78vw; }
+  .stage .look:nth-child(2) { z-index: 5; }
+  .stage .look:nth-child(3) { z-index: 4; }
+  .stage .look:nth-child(4) { z-index: 3; }
+  .stage .look:nth-child(5) { z-index: 2; }
+  .stage .look:nth-child(6) { z-index: 1; width: 92vw; }
+
+  .stage .number,
+  .stage .caption {
+    position: absolute;
+    left: 0;
+    margin: 0;
+  }
+
+  .stage .number { bottom: calc(100% + 0.3em); }
+  .stage .caption { top: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and ((min-width: 900px) or ((min-width: 560px) and (orientation: landscape))) {
+  .collection {
+    height: 650svh;
+  }
+
+  .intro,
+  .loops {
+    --u: min(100vw / 1800, 100svh / 985);
+    left: calc(50% - 900 * var(--u));
+    width: calc(1800 * var(--u));
+  }
+
+  .stage .name { right: auto; }
+  .stage .lead { right: calc(120 * var(--u)); }
+
+  .stage .look:nth-child(n) {
+    top: 50%;
+    left: 50%;
+    width: min(526 * var(--u), 70svh * var(--ratio));
+  }
+
+  .stage .look:nth-child(1) { width: min(864 * var(--u), 70svh * var(--ratio)); }
+  .stage .look:nth-child(4) { width: min(836 * var(--u), 70svh * var(--ratio)); }
+  .stage .look:nth-child(6) { width: min(1660 * var(--u), 74svh * var(--ratio)); }
+}

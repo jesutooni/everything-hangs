@@ -1,0 +1,34 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* Same level as the haze, but later in the page, so it lands above the haze and below all text. */
+.back {
+  z-index: -1;
+}
+
+.front {
+  z-index: 1;
+}
+
+.layer canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.veil {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  background: var(--ivory);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:global(html[data-flight]) .back {
+  z-index: 6;
+}

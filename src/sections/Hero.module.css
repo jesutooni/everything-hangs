@@ -1,0 +1,130 @@
+.hero {
+  --badge: calc(94 * var(--u));
+  position: relative;
+  height: calc(638 * var(--u));
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 calc(-300 * var(--u));
+  background:
+    radial-gradient(circle at 88% 8%, var(--haze-pink), transparent calc(330 * var(--u))),
+    radial-gradient(circle at 8% 58%, var(--haze-yellow), transparent calc(330 * var(--u)));
+}
+
+.thread {
+  --thread-u: calc(0.414 * var(--u));
+  top: calc(12 * var(--u));
+  left: calc(186 * var(--u));
+}
+
+.title {
+  font-size: 1rem;
+}
+
+.line {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc((var(--y) - var(--base, var(--serif-base)) * var(--size)) * var(--u));
+  font-size: calc(var(--size) * var(--u));
+  letter-spacing: calc(var(--track) * 1em);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.individual { --x: 46.4; --y: 206; --size: 59.2; --track: -0.0829; }
+.luxury { --x: 178; --y: 245; --size: 59.2; --track: -0.0936; }
+.approach { --x: 16.2; --y: 284; --size: 59.2; --track: -0.0919; }
+
+.to {
+  --x: 129.2; --y: 326; --size: 37; --track: 0; --base: 0.8;
+  font-family: var(--script);
+  text-transform: none;
+}
+
+.clients {
+  --x: 157.6; --y: 326; --size: 59.3; --track: -0.0494; --base: var(--sans-base);
+  font-family: var(--sans);
+  font-weight: 900;
+}
+
+.photo {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(31 * var(--u));
+  height: calc(48 * var(--u));
+}
+
+.olive { --x: 76; --y: 271; }
+.floral { --x: 303; --y: 230; }
+
+.hero > a {
+  left: calc(317 * var(--u) - var(--badge) / 2);
+  top: calc(358 * var(--u) - var(--badge) / 2);
+}
+
+.story {
+  position: absolute;
+  top: calc(446 * var(--u));
+  inset-inline: var(--gutter);
+  text-align: center;
+  font-size: var(--label);
+  font-weight: 500;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.label {
+  margin-bottom: 1.1em;
+  font: inherit;
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .hero {
+    --badge: calc(178 * var(--u));
+    height: calc(1300 * var(--u));
+  }
+
+  .hero::before {
+    inset: 0 0 calc(-400 * var(--u));
+    background:
+      radial-gradient(circle at 82% 8%, var(--haze-pink), transparent calc(800 * var(--u))),
+      radial-gradient(circle at 15% 56%, var(--haze-yellow), transparent calc(780 * var(--u)));
+  }
+
+  .thread {
+    --thread-u: var(--u);
+    top: 0;
+    left: 50%;
+  }
+
+  .individual { --x: 316.6; --y: 376; --size: 212.8; --track: -0.0627; }
+  .luxury { --x: 831; --y: 520; --size: 212.8; --track: -0.0678; }
+  .approach { --x: 168.6; --y: 664; --size: 212.8; --track: -0.0724; }
+  .to { --x: 710.7; --y: 822; --size: 142.3; --track: 0; }
+  .clients { --x: 819.4; --y: 823; --size: 214.3; --track: -0.0368; }
+
+  .photo {
+    width: calc(113 * var(--u));
+    height: calc(176 * var(--u));
+  }
+
+  .olive { --x: 429; --y: 619; }
+  .floral { --x: 1265; --y: 467; }
+
+  .hero > a {
+    left: calc(1488 * var(--u) - var(--badge) / 2);
+    top: calc(873 * var(--u) - var(--badge) / 2);
+  }
+
+  .story {
+    top: calc(997 * var(--u));
+    left: 50%;
+    right: auto;
+    width: max(385px, calc(536 * var(--u)));
+    translate: -50% 0;
+  }
+}

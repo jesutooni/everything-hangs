@@ -1,0 +1,22 @@
+.oval {
+  display: inline-grid;
+  place-items: center;
+  width: calc(146 * var(--u));
+  height: max(44px, calc(47 * var(--u)));
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font-size: var(--label);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .oval {
+    width: max(150px, calc(210 * var(--u)));
+    height: max(48px, calc(68 * var(--u)));
+  }
+}
+
+.wide {
+  width: max(250px, calc(330 * var(--u)));
+}

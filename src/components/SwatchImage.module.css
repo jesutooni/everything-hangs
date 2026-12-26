@@ -1,0 +1,19 @@
+.swatch {
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.swatch img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+:global(html.lenis) .swatch {
+  cursor: grab;
+}
+
+:global(html.lenis) .swatch[data-held] {
+  cursor: grabbing;
+}

@@ -1,0 +1,12 @@
+.frame {
+  width: 100%;
+  height: 100%;
+}
+
+.sway {
+  touch-action: pan-y;
+}
+
+.hidden {
+  visibility: hidden;
+}

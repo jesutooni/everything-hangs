@@ -1,0 +1,38 @@
+.marquee {
+  overflow: clip;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  margin-left: calc(-99 * var(--u));
+  font-family: var(--serif);
+  font-size: calc(22 * var(--u));
+  line-height: 2.09;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+}
+
+.arrow {
+  width: calc(27 * var(--u));
+  margin-inline: calc(12 * var(--u));
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .track {
+    margin-left: calc(-14 * var(--u));
+    font-size: calc(67.5 * var(--u));
+    line-height: calc(105 / 67.5);
+    translate: 0 calc(-17 * var(--u));
+  }
+
+  .arrow {
+    width: calc(81 * var(--u));
+    margin-inline: calc(36 * var(--u));
+  }
+}

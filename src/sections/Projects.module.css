@@ -1,0 +1,89 @@
+.projects {
+  position: relative;
+  padding-block: calc(73 * var(--u)) calc(60 * var(--u));
+  text-align: center;
+}
+
+.label {
+  font-family: var(--sans);
+  font-size: var(--label);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.photo {
+  position: absolute;
+  top: 0;
+  left: calc(218 * var(--u));
+  display: none;
+  width: calc(136 * var(--u));
+  height: calc(196 * var(--u));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo {
+    display: block;
+  }
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+}
+
+.titles {
+  position: relative;
+  margin-block: calc(24 * var(--u)) calc(43 * var(--u));
+}
+
+.titles h3 {
+  font-size: calc(48 * var(--u));
+  line-height: calc(44.8 * var(--u));
+  white-space: nowrap;
+}
+
+.titles a {
+  display: inline-block;
+  transition: opacity 0.35s;
+}
+
+.titles[data-engaged] a {
+  color: var(--ink-inverse);
+  mix-blend-mode: difference;
+}
+
+.titles[data-engaged] li:not([data-active]) a {
+  opacity: 0.3;
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .projects {
+    padding-block: calc(147 * var(--u)) calc(124 * var(--u));
+  }
+
+  .projects::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(-700 * var(--u)) 0 0;
+    background: radial-gradient(circle at 31% 41%, var(--haze-yellow), transparent calc(720 * var(--u)));
+  }
+
+  .photo {
+    display: block;
+    left: calc(1281 * var(--u));
+    top: calc(141 * var(--u));
+    width: calc(244 * var(--u));
+    height: calc(357 * var(--u));
+  }
+
+  .titles {
+    margin-block: calc(26 * var(--u)) calc(65 * var(--u));
+  }
+
+  .titles h3 {
+    font-size: calc(141 * var(--u));
+    line-height: calc(130.7 * var(--u));
+  }
+}

@@ -1,0 +1,36 @@
+:root {
+  --ivory: #eeeae7;
+  --ink: #323332;
+  /* With mix-blend-mode: difference, reads as --ink on ivory and as light grey on dark photos. */
+  --ink-inverse: #bcb7b5;
+  --haze-yellow: #f6f3da;
+  --haze-pink: #f5ded6;
+  --thread: #ffffff;
+
+  /* One design pixel. Phones use the 393px frame, larger screens the 1800px frame. */
+  --u: calc(100vw / 393);
+  --gutter: calc(16 * var(--u));
+
+  --serif: var(--font-serif), 'Cormorant Garamond', Garamond, serif;
+  --serif-italic: var(--font-serif-italic), 'Cormorant Garamond', Garamond, serif;
+  --sans: var(--font-sans), Urbanist, system-ui, sans-serif;
+  --script: var(--font-script), 'Pinyon Script', cursive;
+
+  --body: clamp(1rem, calc(16 * var(--u)), 1.25rem);
+  --label: clamp(1rem, calc(16 * var(--u)), 1.25rem);
+  --small: clamp(0.8125rem, calc(12 * var(--u)), 1rem);
+
+  /* Distance from the top of a line-height: 1 box to its baseline, in em. */
+  --serif-base: 0.8185;
+  --sans-base: 0.85;
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  :root {
+    --u: calc(100vw / 1800);
+    --gutter: calc(39 * var(--u));
+    --body: max(1rem, calc(18 * var(--u)));
+    --label: max(0.8125rem, calc(20 * var(--u)));
+    --small: max(0.8125rem, calc(17 * var(--u)));
+  }
+}

@@ -1,0 +1,122 @@
+.footer {
+  position: relative;
+  overflow-x: clip;
+  display: grid;
+  gap: calc(44 * var(--u));
+  padding: calc(72 * var(--u)) var(--gutter) calc(40 * var(--u));
+}
+
+.footer h2 {
+  max-width: 8em;
+  font-size: calc(34 * var(--u));
+  line-height: 0.95;
+}
+
+.social {
+  display: flex;
+  gap: 1em;
+  margin-top: 1.2em;
+}
+
+.address {
+  line-height: 1.6;
+}
+
+.direct {
+  display: grid;
+  justify-items: start;
+}
+
+.direct a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.legal li + li {
+  margin-top: 0.6em;
+}
+
+.credit {
+  display: inline-block;
+  max-width: 17em;
+  margin-top: calc(20 * var(--u));
+  padding-block: 6px;
+  font-size: var(--small);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.up {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(40 * var(--u));
+  width: 46px;
+  height: calc(86 * var(--u));
+}
+
+.up svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(86 * var(--u));
+  translate: -50% -50%;
+  rotate: -90deg;
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .footer {
+    grid-template-columns: calc(987 * var(--u)) calc(399 * var(--u)) 1fr;
+    gap: 0;
+    padding-block: calc(86 * var(--u)) calc(80 * var(--u));
+  }
+
+  .footer h2 {
+    max-width: 10em;
+    font-size: max(24px, calc(43 * var(--u)));
+    line-height: calc(39 / 43);
+  }
+
+  .social {
+    margin-top: calc(20 * var(--u));
+  }
+
+  .address,
+  .legal {
+    line-height: 1.42;
+  }
+
+  .direct {
+    margin-top: calc(20 * var(--u));
+  }
+
+  .legal li + li {
+    margin-top: 0.35em;
+  }
+
+  .credit {
+    margin-top: calc(24 * var(--u));
+    max-width: 15em;
+  }
+
+  .up {
+    right: calc(30 * var(--u));
+    bottom: calc(84 * var(--u));
+    width: 48px;
+    height: max(48px, calc(80 * var(--u)));
+  }
+
+  .up svg {
+    width: max(48px, calc(80 * var(--u)));
+  }
+}
+
+@media ((min-width: 900px) or ((min-width: 560px) and (orientation: landscape))) and (max-width: 1199px) {
+  .footer {
+    grid-template-columns: 1fr 230px 250px;
+  }
+
+  .legal {
+    padding-right: 72px;
+  }
+}

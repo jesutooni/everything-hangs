@@ -1,0 +1,27 @@
+.page {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.6rem;
+  min-height: 100svh;
+  padding: var(--gutter);
+  text-align: center;
+}
+
+.code {
+  font-size: var(--label);
+  font-weight: 500;
+}
+
+.title {
+  max-width: 8em;
+  font-size: calc(59 * var(--u));
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .title {
+    font-size: calc(160 * var(--u));
+  }
+}

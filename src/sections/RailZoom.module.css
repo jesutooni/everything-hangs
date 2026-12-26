@@ -1,0 +1,90 @@
+.rail {
+  --start-top: calc(54 * var(--u));
+  --start-width: calc(362 * var(--u));
+  --start-height: calc(300 * var(--u));
+  padding-top: var(--start-top);
+}
+
+.frame {
+  width: var(--start-width);
+  height: var(--start-height);
+  margin-inline: auto;
+}
+
+.frame img {
+  object-position: 5% 27%;
+}
+
+.hint {
+  display: none;
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .rail {
+    --start-top: calc(147 * var(--u));
+    --start-width: calc(1199 * var(--u));
+    --start-height: calc(676 * var(--u));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .rail {
+    --grow: 0;
+    height: calc(var(--length) * 100svh);
+    padding-top: 0;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    container-type: inline-size;
+  }
+
+  .frame {
+    --fit: min(var(--start-height), 100svh - var(--start-top));
+    width: calc(var(--start-width) + (100% - var(--start-width)) * var(--grow));
+    height: calc(var(--fit) + (100% - var(--fit)) * var(--grow));
+    /* Centred by moving, not by layout, so that growing never counts as layout shift. */
+    margin: 0;
+    translate: calc((100cqw - var(--start-width)) / 2 * (1 - var(--grow))) calc(var(--start-top) * (1 - var(--grow)));
+  }
+
+  .hint {
+    position: absolute;
+    bottom: max(28px, 5svh);
+    left: 50%;
+    display: block;
+    translate: -50% 0;
+    padding: 0.9em 2.2em;
+    border-radius: 50%;
+    background: var(--ivory);
+    font-size: var(--label);
+    font-weight: 500;
+    line-height: 1.25;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s;
+  }
+
+  .hint[data-shown] {
+    opacity: 1;
+  }
+}
+
+.swipe {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+
+  .swipe {
+    display: inline;
+  }
+}

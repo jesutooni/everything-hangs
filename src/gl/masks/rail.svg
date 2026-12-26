@@ -1,0 +1,14 @@
+<!-- Painted sway mask for the rail photo. White cloth moves; the arch post and the plant stay still.
+     Exported, blurred and shrunk, to public/masks/rail.png. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1302" width="1400" height="1302">
+  <rect width="1400" height="1302" fill="#000"/>
+  <g fill="#fff">
+    <path d="M-100 380H340L520 480L590 760L612 1402H-100Z"/>
+    <path d="M860 440H1500V1402H770L800 700Z"/>
+  </g>
+  <g fill="#000">
+    <path d="M985 0H1062V1302H985Z"/>
+    <ellipse cx="1034" cy="706" rx="92" ry="98"/>
+    <path d="M735 630L800 650L910 770L985 770L1060 800L1140 850L1215 985L1185 1130L1110 1402H600L660 1060L735 960Z"/>
+  </g>
+</svg>

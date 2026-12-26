@@ -1,0 +1,18 @@
+.root {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.root img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+:global(html.lenis) .root {
+  cursor: grab;
+}
+
+:global(html.lenis) .root[data-held] {
+  cursor: grabbing;
+}

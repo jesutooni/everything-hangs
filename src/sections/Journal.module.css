@@ -1,0 +1,57 @@
+.journal {
+  position: relative;
+  display: grid;
+  gap: calc(52 * var(--u));
+  padding-inline: var(--gutter);
+}
+
+.journal::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-200 * var(--u)) 0 calc(-300 * var(--u));
+  background: radial-gradient(circle at 5% 45%, var(--haze-yellow), transparent calc(420 * var(--u)));
+}
+
+.photo {
+  aspect-ratio: 362 / 330;
+}
+
+.meta {
+  margin-top: 1em;
+  font-size: var(--small);
+}
+
+.journal h2 {
+  max-width: 14.5em;
+  margin-top: 0.25em;
+  font-size: calc(25 * var(--u));
+  line-height: 1;
+  text-wrap: balance;
+}
+
+@media (min-width: 900px) or ((min-width: 560px) and (orientation: landscape)) {
+  .journal {
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(48 * var(--u));
+    padding-inline: calc(52 * var(--u));
+  }
+
+  .journal::before {
+    inset: calc(-500 * var(--u)) 0 calc(-700 * var(--u));
+    background: radial-gradient(circle at 35% 50%, var(--haze-yellow), transparent calc(800 * var(--u)));
+  }
+
+  .photo {
+    aspect-ratio: 533 / 489;
+  }
+
+  .meta {
+    margin-top: calc(20 * var(--u));
+  }
+
+  .journal h2 {
+    font-size: max(20px, calc(34.5 * var(--u)));
+    line-height: calc(38 / 34.5);
+  }
+}
